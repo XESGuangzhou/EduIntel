@@ -1,0 +1,75 @@
+# 3—18岁青少儿英语课程分类、排除规则与授课形式配置（确定性规则引擎）
+
+exclude_non_target_keywords:
+  - 成人英语
+  - 职场英语
+  - 商务英语
+  - 大学英语
+  - 四级
+  - 六级
+  - 四六级
+  - CET4
+  - CET6
+  - 考研英语
+  - 专升本
+  - 成人零基础
+  - 企业培训
+  - 烹饪
+  - 厨师
+
+target_english_hint_keywords:
+  - 英语
+  - english
+  - 剑桥
+  - ket
+  - pet
+  - fce
+  - 自然拼读
+  - phonics
+  - 口语
+  - 双语
+  - 绘本阅读
+  - small stars
+  - high flyers
+  - trailblazers
+  - frontline
+
+# 按匹配优先级从高到低排列
+categories:
+  - category_id: cambridge_ket_pet_fce
+    name_zh: 剑桥英语/KET/PET/FCE
+    keywords: [ket, pet, fce, 剑桥, cambridge, unlock, power up, think]
+
+  - category_id: phonics
+    name_zh: 自然拼读
+    keywords: [自然拼读, phonics, 拼读]
+
+  - category_id: oral_english
+    name_zh: 英语口语
+    keywords: [口语, 听说, 演讲, 戏剧, 表演]
+
+  - category_id: english_reading
+    name_zh: 英语阅读
+    keywords: [英语阅读, 英文阅读, 原版阅读, 绘本, 分级阅读, raz]
+
+  - category_id: bilingual_literacy
+    name_zh: 双语素养
+    keywords: [双语, 英语素养, 语言素养, 素养]
+
+  - category_id: international_english
+    name_zh: 国际英语
+    keywords: [国际英语, 小托福, toefl junior, 国际学校, 国际班]
+
+  - category_id: kids_english
+    name_zh: 少儿英语
+    keywords: [少儿英语, 幼儿英语, 儿童英语, 启蒙英语, small stars, high flyers, 小学英语]
+
+  - category_id: youth_english
+    name_zh: 青少年英语
+    keywords: [青少年英语, 初中英语, 高中英语, 中学英语, trailblazers, frontline]
+
+delivery_mode_rules:
+  one_on_one: [1对1, 1v1, 一对一, 个性化定制, 私教]
+  online: [线上, 网课, 直播, 录播, 在线, online]
+  hybrid: [混合, omo, 线上+线下, 双师]
+  offline_class: [线下, 面授, 班课, 小班, 精品班, 走读班, 校区班]

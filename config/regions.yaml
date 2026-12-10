@@ -1,0 +1,19 @@
+# 初始监测城市与行政区配置
+cities:
+  - city_id: guangzhou
+    name_zh: 广州市
+    province_zh: 广东省
+    adcode: "440100"
+    enabled: true
+    districts:
+      - { district_id: liwan, name_zh: 荔湾区, adcode: "440103" }
+      - { district_id: yuexiu, name_zh: 越秀区, adcode: "440104" }
+      - { district_id: haizhu, name_zh: 海珠区, adcode: "440105" }
+      - { district_id: tianhe, name_zh: 天河区, adcode: "440106" }
+      - { district_id: baiyun, name_zh: 白云区, adcode: "440111" }
+      - { district_id: huangpu, name_zh: 黄埔区, adcode: "440112" }
+      - { district_id: panyu, name_zh: 番禺区, adcode: "440113" }
+      - { district_id: huadu, name_zh: 花都区, adcode: "440114" }
+      - { district_id: nansha, name_zh: 南沙区, adcode: "440115" }
+      - { district_id: conghua, name_zh: 从化区, adcode: "440117" }
+      - { district_id: zengcheng, name_zh: 增城区, adcode: "440118" }

@@ -1,0 +1,190 @@
+# EduIntel 数据源注册表 (Source Registry)
+# 状态枚举: verified | pending | unavailable | restricted | deprecated
+# 仅 verified 且符合访问规则的数据源允许在后续阶段启用自动采集 (enabled: true)
+
+sources:
+  # --- 基础设施：地图 POI ---
+  - source_id: amap_poi_gz
+    brand_id: all
+    source_name: 高德地图开放平台 POI 搜索 API（广州11区）
+    source_url: https://restapi.amap.com/v5/place/text
+    source_type: map_api
+    collector_type: api
+    enabled: true
+    collection_frequency: weekly
+    rate_limit: "3 req/s; daily cap configurable"
+    data_scope: [campus_candidate, address, district, geo_location, phone]
+    authentication_required: true
+    permission_status: verified_api_key
+    verification_status: verified
+    last_verified_at: "2026-12-10T15:27:37Z"
+    last_success_at: "2026-12-10T15:27:37Z"
+    reliability_level: C
+    known_limitations: "使用 types=141400（培训机构）+ 全市优先 + 7天本地缓存，首轮全城仅耗 8 次配额；POI 不等于实际营业校区，需与官网或人工交叉核实。"
+
+  # --- 新东方 (New Oriental) ---
+  - source_id: xdf_gz_ynmap
+    brand_id: new_oriental
+    source_name: 广州新东方校区地图专题页
+    source_url: https://gz.xdf.cn/zhuanti/ynmap/index.html
+    source_type: official_website
+    collector_type: static_html
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "1 req/s"
+    data_scope: [campus_official, address, district]
+    authentication_required: false
+    permission_status: allowed_public
+    verification_status: verified
+    last_verified_at: "2026-12-10T15:04:00Z"
+    last_success_at: "2026-12-10T15:04:00Z"
+    reliability_level: B
+    known_limitations: "静态 HTML 可直接解析，实测覆盖广州 7 个行政区（荔湾/越秀/海珠/天河/白云/黄埔/番禺），标题为个性化/小学全科校区，不含全量素质成长中心，无开班明细。"
+
+  - source_id: xdf_gz_home
+    brand_id: new_oriental
+    source_name: 广州新东方官网首页
+    source_url: https://gz.xdf.cn/
+    source_type: official_website
+    collector_type: static_html
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "1 req/s"
+    data_scope: [entry_discovery, announcements]
+    authentication_required: false
+    permission_status: allowed_public
+    verification_status: verified
+    last_verified_at: "2026-12-10T15:01:32Z"
+    last_success_at: "2026-12-10T15:01:32Z"
+    reliability_level: B
+    known_limitations: "主要用于发现广州搜课分类链接 (cid=3) 与官方专题入口，不含结构化班表。"
+
+  - source_id: xdf_souke_gz
+    brand_id: new_oriental
+    source_name: 新东方搜课平台（广州 cid=3）
+    source_url: https://souke.xdf.cn/search?cid=3&ccc=40
+    source_type: official_enrollment
+    collector_type: dynamic_spa
+    enabled: false
+    collection_frequency: daily
+    rate_limit: "0.5 req/s"
+    data_scope: [courses, planned_classes, start_date, campus, price, enrollment_status]
+    authentication_required: true
+    permission_status: ssr_empty_requires_session
+    verification_status: restricted
+    last_verified_at: "2026-12-10T15:31:00Z"
+    last_success_at: null
+    reliability_level: B
+    known_limitations: "Phase 3 实测确认：Next.js __NEXT_DATA__ 在未登录静态 GET 下返回 searchResult=false（isK12/notK12 均为空），实际班表需登录态或客户端会话；遵循合规原则暂不绕过，改由人工/简章 CSV 导入通道沉淀数据。"
+
+  # --- 星火教育 (Xinghuo Education) ---
+  - source_id: xinghuo_official
+    brand_id: xinghuo
+    source_name: 星火教育官网及 Sitemap
+    source_url: https://www.xinghuo100.com/
+    source_type: official_website
+    collector_type: dynamic_spa
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "0.5 req/s"
+    data_scope: [brand_info, course_products, news]
+    authentication_required: false
+    permission_status: robots_allowed
+    verification_status: pending
+    last_verified_at: "2026-12-10T15:02:58Z"
+    last_success_at: "2026-12-10T15:01:40Z"
+    reliability_level: B
+    known_limitations: "robots.txt 明确 Allow: / 且提供 sitemap.xml (最近更新 2026-12-01)，但首页为 1.6 KB SPA 且访问间歇性超时；官网以产品与品牌介绍为主，未见公开实时开班课表。"
+
+  # --- 英孚教育 (EF Education First) ---
+  - source_id: ef_yingfu_cn
+    brand_id: ef
+    source_name: 英孚青少儿英语中国官网 (English 1 / yingfu.cn)
+    source_url: https://www.yingfu.cn/
+    source_type: official_website
+    collector_type: static_html
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "0.5 req/s"
+    data_scope: [brand_info, course_products, campus_official]
+    authentication_required: false
+    permission_status: unknown_robots_timeout
+    verification_status: pending
+    last_verified_at: "2026-12-10T15:04:31Z"
+    last_success_at: "2026-12-10T15:04:31Z"
+    reliability_level: B
+    known_limitations: "首页 HTTP 200 (472 KB, SSR + JSON-LD)，但 robots.txt 与二次请求出现 12s 超时；采用体验课预约模式，不公开具体班号、开课日期与开班量。"
+
+  - source_id: ef_com_cn
+    brand_id: ef
+    source_name: 英孚教育中国原候选入口 (ef.com.cn)
+    source_url: https://www.ef.com.cn/
+    source_type: official_website
+    collector_type: static_html
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "0.5 req/s"
+    data_scope: [brand_info]
+    authentication_required: false
+    permission_status: unknown
+    verification_status: unavailable
+    last_verified_at: "2026-12-10T15:02:58Z"
+    last_success_at: null
+    reliability_level: C
+    known_limitations: "DNS 可解析，但当前 Windows Schannel/curl 环境下持续报错 (curl 43 / 超时)，待安装 Python 环境后复测；青少儿业务请优先核查 yingfu.cn。"
+
+  # --- 辅助第三方平台 ---
+  - source_id: keedu_cn
+    brand_id: third_party
+    source_name: 课edu 第三方招生平台
+    source_url: https://www.keedu.cn/
+    source_type: third_party
+    collector_type: static_html
+    enabled: false
+    collection_frequency: weekly
+    rate_limit: "0.5 req/s"
+    data_scope: [courses, campus_candidate]
+    authentication_required: false
+    permission_status: unknown
+    verification_status: unavailable
+    last_verified_at: "2026-12-10T15:02:58Z"
+    last_success_at: null
+    reliability_level: C
+    known_limitations: "HTTP 重定向至 HTTPS 后在当前环境持续返回 curl 43，无法获取内容，待 Python 环境复测。"
+
+  - source_id: jiaoyubao_gz
+    brand_id: third_party
+    source_name: 教育宝广州站
+    source_url: https://gz.jiaoyubao.cn/
+    source_type: third_party
+    collector_type: static_html
+    enabled: false
+    collection_frequency: manual
+    rate_limit: "N/A"
+    data_scope: [manual_reference_only]
+    authentication_required: false
+    permission_status: disallowed_by_robots
+    verification_status: restricted
+    last_verified_at: "2026-12-10T15:01:58Z"
+    last_success_at: "2026-12-10T15:01:58Z"
+    reliability_level: C
+    known_limitations: "gz.jiaoyubao.cn/robots.txt 明确 Disallow: /s/、/orglist/、/org/ 及 /*?*，且含验证码提示；严禁自动化抓取，仅可人工查阅。"
+
+  # --- 人工导入与海报识别通道 ---
+  - source_id: manual_import_csv
+    brand_id: all
+    source_name: 人工核实与公开招生简章/海报导入通道
+    source_url: local://imports/
+    source_type: manual_or_ocr
+    collector_type: manual_import
+    enabled: true
+    collection_frequency: on_demand
+    rate_limit: "N/A"
+    data_scope: [campus_verified, courses, planned_classes, confirmed_classes, evidence]
+    authentication_required: false
+    permission_status: user_supplied
+    verification_status: verified
+    last_verified_at: "2026-12-10T15:05:00Z"
+    last_success_at: null
+    reliability_level: B
+    known_limitations: "用于补充公众号、小程序、线下海报及历史 2026 年简章数据；所有导入记录必须附带来源说明与原始证据。"

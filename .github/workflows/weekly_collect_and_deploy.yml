@@ -1,0 +1,89 @@
+name: EduIntel Weekly Collect & Pages Deploy
+
+on:
+  schedule:
+    # 北京时间每周一 06:00 = UTC 每周日 22:00
+    - cron: '0 22 * * 0'
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: '高德 API 本次最大请求预算上限'
+        required: false
+        default: '30'
+      dry_run:
+        description: 'Dry Run 模式（仅验证不写入正式表）'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: eduintel-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  collect-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated unit tests (offline fixtures)
+        run: pytest -v
+
+      - name: Run campus collection (quota-guarded)
+        env:
+          AMAP_API_KEY: ${{ secrets.AMAP_API_KEY }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python scripts/run_campus_mvp.py --source all --max-requests "${{ inputs.max_requests || '30' }}" $DRY_FLAG --export-csv
+
+      - name: Generate analytics snapshot
+        run: python scripts/generate_analytics.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build static frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy-pages:
+    needs: collect-and-build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

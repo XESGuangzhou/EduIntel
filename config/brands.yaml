@@ -1,0 +1,49 @@
+# 初始监测品牌与地图搜索关键词配置
+brands:
+  - brand_id: new_oriental
+    name_zh: 新东方
+    name_en: New Oriental
+    enabled: true
+    map_keywords:
+      - 新东方
+      - 新东方教育
+      - 新东方英语
+      - 新东方素质成长中心
+      - 新东方学习中心
+    exclude_keywords:
+      - 大学生
+      - 考研
+      - 四六级
+      - 出国留学
+      - 成人
+      - 厨师
+      - 烹饪
+
+  - brand_id: xinghuo
+    name_zh: 星火教育
+    name_en: Xinghuo Education
+    enabled: true
+    map_keywords:
+      - 星火教育
+      - 星火英语
+      - 星火学习中心
+      - 星火教育培训
+      - 星火素质教育
+    exclude_keywords:
+      - 成人
+      - 考研
+
+  - brand_id: ef
+    name_zh: 英孚教育
+    name_en: EF Education First
+    enabled: true
+    map_keywords:
+      - 英孚教育
+      - 英孚英语
+      - 英孚青少儿英语
+      - EF英语
+      - EF教育
+    exclude_keywords:
+      - 成人英语
+      - 职场英语
+      - 游学
